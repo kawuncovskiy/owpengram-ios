@@ -293,37 +293,10 @@ MTAtomic *sharedFetchConfigKeychains() {
 }
 
 + (MTSignal * _Nonnull)fetchBackupIps:(bool)isTestingEnvironment currentContext:(MTContext * _Nonnull)currentContext additionalSource:(MTSignal * _Nullable)additionalSource phoneNumber:(NSString * _Nullable)phoneNumber mainDatacenterId:(NSInteger)mainDatacenterId {
-    NSMutableArray *signals = [[NSMutableArray alloc] init];
-    [signals addObject:[self fetchBackupIpsResolveGoogle:isTestingEnvironment phoneNumber:phoneNumber currentContext:currentContext addressOverride:currentContext.apiEnvironment.accessHostOverride]];
-    if (additionalSource != nil) {
-        [signals addObject:[additionalSource mapToSignal:^MTSignal *(MTBackupDatacenterData *datacenterData) {
-            if (![datacenterData isKindOfClass:[MTBackupDatacenterData class]]) {
-                return [MTSignal complete];
-            }
-            if (datacenterData != nil && [self checkIpData:datacenterData timestamp:(int32_t)[currentContext globalTime] source:@"resolveExternal"]) {
-                return [MTSignal single:datacenterData];
-            } else {
-                return [MTSignal complete];
-            }
-        }]];
-    }
-    
-    return [[[MTSignal mergeSignals:signals] take:1] mapToSignal:^MTSignal *(MTBackupDatacenterData *data) {
-        if (data != nil && data.addressList.count != 0) {
-            NSMutableArray *signals = [[NSMutableArray alloc] init];
-            NSTimeInterval delay = 0.0;
-            for (MTBackupDatacenterAddress *address in data.addressList) {
-                MTSignal *signal = [self fetchConfigFromAddress:address currentContext:currentContext mainDatacenterId:mainDatacenterId];
-                if (delay > DBL_EPSILON) {
-                    signal = [signal delay:delay onQueue:[[MTQueue alloc] init]];
-                }
-                [signals addObject:signal];
-                delay += 5.0;
-            }
-            return [[MTSignal mergeSignals:signals] take:1];
-        }
-        return [MTSignal complete];
-    }];
+    // OwpenGram: this fork is pinned to a single self-hosted datacenter. Backup address
+    // discovery would reach the official Telegram infrastructure and replace the pinned
+    // DC addresses with real Telegram endpoints, so it is disabled entirely.
+    return [MTSignal complete];
 }
 
 @end
