@@ -50,12 +50,12 @@ static NSArray<MTDatacenterAuthPublicKey *> *defaultPublicKeys(bool isProduction
     dispatch_once(&onceToken, ^{
         testingPublicKeys = @[
             [[MTDatacenterAuthPublicKey alloc] initWithPublicKey:@"-----BEGIN RSA PUBLIC KEY-----\n"
-             "MIIBCgKCAQEArJwA8e36R/lTkGiwTtV7DKdctzqUupnBRVVwuv7jueYD3n4V9b4T\n"
-             "0ilxS+FW8bePrzuO5CfC08ai6R7yVOcKU7fUE8RVH25A99+X1ENTOoX7sh012XZh\n"
-             "tOAq89EI4S75WUtEe9OAa36vEhzd6C2+zNsmTX+Ms0bQEZgZtJwifJ6EyK+uaj+5\n"
-             "tzXNgQhRzmLDAnNFJnceFQF9tbn+OB43OFIE7SxlMRVfJ6yZFExsuviKPF8LN31s\n"
-             "jqyMcLb/Z7T5SbkdaHjzajxc2+jydHPCQshE2KmyzAYV7dHS8b9+44rUI25iUEmq\n"
-             "UIfpDAZdd50aUPvfZBab1p/dYmxl8UH+TwIDAQAB\n"
+             "MIIBCgKCAQEA2STwEgptwAPC5gUZ5PAOrg7OfiPbZViMcbOGW5OgHf+x66gb+u8A\n"
+             "O6Tc3pzHyO0hbCEH6e71Y6ezpoh+4m8W+s8EtFo1i9++VOrDhf/V/41UI8RCvPRB\n"
+             "yUoaj+RucRXATlbLtJq/8juRt2M/u1u63aaO+qAZXS2ItuDnSocJ22Py+smg6OQ9\n"
+             "KbpEjSEN1mexq/3OydOQAx9mVlIFxAQmMe1PgCZQGD7QZurxt5E9ZvEKXR7w5skB\n"
+             "Ynj+homZYVu36eqjYreFvC+E3qTPXa60l6qL2u+J8RTGBLGt7/x7MWEcZO6dAFzE\n"
+             "lnizBPiqxtBTClzAMyJRsREhQZ17KGaYcQIDAQAB\n"
              "-----END RSA PUBLIC KEY-----"]
         ];
 
